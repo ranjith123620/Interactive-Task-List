@@ -1,85 +1,226 @@
 *,
 *:before,
-*:after{
+*:after {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
 }
-body{
-    height: 100vh;
-    background: #0F62Fe;
+
+body {
+    min-height: 100vh;
+    background: #0F62FE;
+    font-family: sans-serif;
 }
 
-.container{
+.container {
     width: 40%;
+    min-width: 450px;
+    min-height: 100px;
+
+    position: absolute;
     top: 30%;
     left: 50%;
-    background: white;
+
+    transform: translate(-50%, -50%);
+
+    background: #FFFFFF;
     border-radius: 1px;
-    min-width: 450px;
-    position: absolute;
-    min-height: 100px;
-    transform:translate(-50%,-50%);
 }
 
-#head-text{
+
+#head-text {
     margin-top: 50px;
     margin-left: 10px;
+
     font-family: sans-serif;
-    color:#0F62Fe ;
+    color: #0F62FE;
 }
 
-#newtask{
+
+#newtask {
     position: relative;
     padding: 30px 20px;
 }
 
-#newtask input{
+
+/* Input field */
+
+#newtask input[type="text"] {
     width: 75%;
     height: 45px;
+
     padding: 12px;
+
     color: #111111;
     font-weight: 500;
-    position: relative;
-    border-radius: 5px;
-    font-family: sans-serif;
     font-size: 15px;
+    font-family: sans-serif;
+
     border: 2px solid #33B1FF;
+    border-radius: 5px;
+
+    outline: none;
 }
 
-#newtask input:focus{
-    outline: none;
+
+/* Input focus */
+
+#newtask input[type="text"]:focus {
     border-color: #0D75EC;
 }
 
-#newtask button{
-    position: relative;
-    float: right;
-    font-weight: 500;
-    font-size: 16px;
-    background-color: #0F62FE;
-    border: none;
-    color: #FFFFFF;
-    cursor: pointer;
-    outline: none;
+
+/* Add button */
+
+#newtask button {
     width: 20%;
     height: 45px;
+
+    float: right;
+
+    background-color: #0F62FE;
+    color: #FFFFFF;
+
+    border: none;
     border-radius: 5px;
+
     font-family: sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+
+    cursor: pointer;
+}
+  /* 6. TASK LIST */
+
+.tasks {
+    width: 100%;
+    max-height: 300px;
+
+    overflow-y: auto;
 }
 
-.tasks.overflow{
-    overflow-y: auto;
-    max-height: 300px;
+
+/* Individual task */
+
+.task {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 55px;
+
+    padding: 10px 20px;
+
+    border-bottom: 1px solid #E5E5E5;
 }
-.tasks::-webkit-scrollbar{
+
+
+/* Checkbox and task text container */
+
+.taskname {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 10px;
+}
+
+
+/* 7. CHECKBOX*/
+
+.taskname input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+
+    margin: 0;
+
+    cursor: pointer;
+
+    accent-color: #0F62FE;
+
+    flex-shrink: 0;
+}
+
+   /* 8. TASK TEXT */
+
+.taskname p {
+    margin: 0;
+
+    font-family: sans-serif;
+    font-size: 16px;
+    color: #111111;
+
+    flex: 1;
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Completed task */
+
+.checked {
+    text-decoration: line-through;
+    color: #888888;
+}
+
+
+
+   /* 9. DELETE ICON */
+
+.task .delete {
+    margin-left: 15px;
+
+    color: #0F62FE;
+    font-size: 20px;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+}
+
+
+/* Delete icon hover */
+
+.task .delete:hover {
+    color: #FF0000;
+}
+
+   /* 10. SCROLLBAR */
+
+.tasks::-webkit-scrollbar {
     width: 10px;
 }
-.tasks::-webkit-scrollbar-track{
+
+.tasks::-webkit-scrollbar-track {
     background: #BAE6FF;
     border-radius: 25px;
 }
-.tasks::-webkit-scrollbar-thumb{
+
+.tasks::-webkit-scrollbar-thumb {
     background: #0D75EC;
     border-radius: 25px;
+}
+
+   /* 11. RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+
+    .container {
+        width: 95%;
+        min-width: unset;
+    }
+
+    #newtask input[type="text"] {
+        width: 72%;
+    }
+
+    #newtask button {
+        width: 25%;
+    }
+
+    .task {
+        padding: 10px;
+    }
 }
