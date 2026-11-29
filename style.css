@@ -1,102 +1,155 @@
+ 1. GLOBAL RESET
+
 *,
-*:before,
-*:after {
-    padding: 0;
+*::before,
+*::after {
     margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
+ /* 2. BODY */
+
 body {
     min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
     background: #0F62FE;
-    font-family: sans-serif;
+
+    font-family: Arial, Helvetica, sans-serif;
 }
 
+/* 3. MAIN CONTAINER */
 .container {
-    width: 40%;
-    min-width: 450px;
-    min-height: 100px;
-
-    position: absolute;
-    top: 30%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 550px;
 
     background: #FFFFFF;
-    border-radius: 1px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    overflow: hidden;
 }
 
+/* 4. HEADING */
 
 #head-text {
-    margin-top: 50px;
-    margin-left: 10px;
+    margin: 30px 25px 0;
 
-    font-family: sans-serif;
     color: #0F62FE;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    text-align: left;
 }
 
-
+/* 5. TASK INPUT SECTION */
 #newtask {
-    position: relative;
-    padding: 30px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 25px;
 }
 
 
 /* Input field */
 
 #newtask input[type="text"] {
-    width: 75%;
-    height: 45px;
+    flex: 1;
+    min-width: 0;
 
-    padding: 12px;
+    height: 48px;
+
+    padding: 12px 15px;
 
     color: #111111;
-    font-weight: 500;
-    font-size: 15px;
-    font-family: sans-serif;
 
-    border: 2px solid #33B1FF;
-    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 500;
+
+    font-family: inherit;
+
+    background: #FFFFFF;
+
+    border: 2px solid #D6E4FF;
+    border-radius: 8px;
 
     outline: none;
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
 
 /* Input focus */
 
 #newtask input[type="text"]:focus {
-    border-color: #0D75EC;
+    border-color: #0F62FE;
+
+    box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.12);
 }
 
 
-/* Add button */
+/* Input placeholder */
 
+#newtask input[type="text"]::placeholder {
+    color: #888888;
+}
+
+   /* 6. ADD BUTTON */
 #newtask button {
-    width: 20%;
-    height: 45px;
+    width: 100px;
+    height: 48px;
 
-    float: right;
-
-    background-color: #0F62FE;
+    background: #0F62FE;
     color: #FFFFFF;
 
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
 
-    font-family: sans-serif;
+    font-family: inherit;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 600;
 
     cursor: pointer;
-}
-  /* 6. TASK LIST */
 
+    transition: background-color 0.3s ease,
+                transform 0.2s ease;
+}
+
+
+/* Add button hover */
+
+#newtask button:hover {
+    background: #0043CE;
+}
+
+
+/* Add button active */
+
+#newtask button:active {
+    transform: scale(0.97);
+}
+
+   /* 7. TASK LIST */
 .tasks {
+    flex: 0 0 100%;
+
     width: 100%;
     max-height: 300px;
 
     overflow-y: auto;
+
+    border-top: 1px solid #E5E5E5;
 }
 
 
@@ -107,15 +160,22 @@ body {
     align-items: center;
 
     width: 100%;
-    min-height: 55px;
+    min-height: 60px;
 
-    padding: 10px 20px;
+    padding: 12px 15px;
 
     border-bottom: 1px solid #E5E5E5;
+
+    transition: background-color 0.2s ease;
 }
 
 
-/* Checkbox and task text container */
+/* Task hover */
+
+.task:hover {
+    background: #F5F8FF;
+}
+  /* 8. CHECKBOX AND TASK TEXT  */
 
 .taskname {
     display: flex;
@@ -124,11 +184,13 @@ body {
     flex: 1;
     min-width: 0;
 
-    gap: 10px;
+    gap: 12px;
+
+    cursor: pointer;
 }
 
 
-/* 7. CHECKBOX*/
+/* Checkbox */
 
 .taskname input[type="checkbox"] {
     width: 20px;
@@ -136,91 +198,164 @@ body {
 
     margin: 0;
 
-    cursor: pointer;
-
     accent-color: #0F62FE;
+
+    cursor: pointer;
 
     flex-shrink: 0;
 }
 
-   /* 8. TASK TEXT */
+
+/* Task text */
 
 .taskname p {
-    margin: 0;
-
-    font-family: sans-serif;
-    font-size: 16px;
-    color: #111111;
-
     flex: 1;
     min-width: 0;
 
+    margin: 0;
+
+    color: #111111;
+
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+
     overflow-wrap: anywhere;
+
+    transition: color 0.2s ease;
 }
 
+/* 9. COMPLETED TASK */
 
-/* Completed task */
+/* Specific selector fixes the text color issue */
 
-.checked {
-    text-decoration: line-through;
+.taskname p.checked {
     color: #888888;
+
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
 }
 
-
-
-   /* 9. DELETE ICON */
+/*    10. DELETE ICON*/
 
 .task .delete {
-    margin-left: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    margin-left: 10px;
 
     color: #0F62FE;
+
     font-size: 20px;
 
     cursor: pointer;
 
     flex-shrink: 0;
+
+    border-radius: 6px;
+
+    transition: color 0.2s ease,
+                background-color 0.2s ease;
 }
 
 
 /* Delete icon hover */
 
 .task .delete:hover {
-    color: #FF0000;
+    color: #DA1E28;
+
+    background: #FFF1F1;
 }
 
-   /* 10. SCROLLBAR */
-
+/* 11. SCROLLBAR */
 .tasks::-webkit-scrollbar {
-    width: 10px;
+    width: 8px;
 }
 
 .tasks::-webkit-scrollbar-track {
-    background: #BAE6FF;
-    border-radius: 25px;
+    background: #F0F5FF;
 }
 
 .tasks::-webkit-scrollbar-thumb {
-    background: #0D75EC;
-    border-radius: 25px;
+    background: #A6C8FF;
+
+    border-radius: 10px;
 }
 
-   /* 11. RESPONSIVE DESIGN */
+.tasks::-webkit-scrollbar-thumb:hover {
+    background: #0F62FE;
+}
+
+/* 12. RESPONSIVE DESIGN */
+
 @media (max-width: 600px) {
 
+    body {
+        padding: 15px;
+    }
+
     .container {
-        width: 95%;
-        min-width: unset;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #head-text {
+        margin: 25px 20px 0;
+
+        font-size: 25px;
+    }
+
+    #newtask {
+        padding: 20px;
+        gap: 8px;
     }
 
     #newtask input[type="text"] {
-        width: 72%;
+        width: 100%;
+        font-size: 14px;
     }
 
     #newtask button {
-        width: 25%;
+        width: 80px;
+        font-size: 15px;
     }
 
     .task {
-        padding: 10px;
+        padding: 12px;
+    }
+
+    .taskname {
+        gap: 10px;
+    }
+
+    .taskname p {
+        font-size: 15px;
+    }
+
+    .task .delete {
+        width: 32px;
+        height: 32px;
+
+        font-size: 18px;
+    }
+}
+
+ /* 13. VERY SMALL SCREENS */
+@media (max-width: 350px) {
+
+    #newtask {
+        padding: 15px;
+    }
+
+    #newtask button {
+        width: 65px;
+    }
+
+    #head-text {
+        font-size: 23px;
     }
 }
